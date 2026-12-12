@@ -95,3 +95,29 @@ jobs:
               ref: defaultBranch,
             });
             console.log(`Dispatched pages.yml on ${defaultBranch}`);
+
+            // The merge doesn't fire push events either, so recompile the CVs
+            // on the default branch when their sources changed. Each CV
+            // workflow commits its PDF there and dispatches pages.yml again.
+            const files = await github.paginate(github.rest.pulls.listFiles, {
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              pull_number: pr.number,
+              per_page: 100,
+            });
+            const changed = files.map(f => f.filename);
+            const cvWorkflows = {
+              'compile-cv.yml': ['cv/cv.tex', '.github/workflows/compile-cv.yml'],
+              'compile-cv-ja.yml': ['cv/cv_ja.tex', '.github/workflows/compile-cv-ja.yml'],
+            };
+            for (const [workflow, paths] of Object.entries(cvWorkflows)) {
+              if (paths.some(p => changed.includes(p))) {
+                await github.rest.actions.createWorkflowDispatch({
+                  owner: context.repo.owner,
+                  repo: context.repo.repo,
+                  workflow_id: workflow,
+                  ref: defaultBranch,
+                });
+                console.log(`Dispatched ${workflow} on ${defaultBranch}`);
+              }
+            }

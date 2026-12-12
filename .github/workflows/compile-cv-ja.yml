@@ -5,14 +5,17 @@ on:
     paths:
       - 'cv/cv_ja.tex'
       - '.github/workflows/compile-cv-ja.yml'
+    # claude/** branches are merged by auto-pr.yml, which dispatches this
+    # workflow on master afterwards, so only master is watched here. Compiling
+    # on the claude branch instead pushed the PDF after the branch had already
+    # been merged, and it never reached master.
     branches:
-      - main
       - master
-      - 'claude/**'
   workflow_dispatch:
 
 permissions:
   contents: write
+  actions: write
 
 jobs:
   build:
@@ -55,3 +58,14 @@ jobs:
           done
           echo "Failed to push cv_ja.pdf after multiple attempts." >&2
           exit 1
+
+      - name: Trigger GitHub Pages deploy
+        uses: actions/github-script@v9
+        with:
+          script: |
+            await github.rest.actions.createWorkflowDispatch({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              workflow_id: 'pages.yml',
+              ref: 'master',
+            });

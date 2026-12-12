@@ -5,10 +5,12 @@ on:
     paths:
       - 'cv/cv.tex'
       - '.github/workflows/compile-cv.yml'
+    # claude/** branches are merged by auto-pr.yml, which dispatches this
+    # workflow on master afterwards, so only master is watched here. Compiling
+    # on the claude branch instead pushed the PDF after the branch had already
+    # been merged, and it never reached master.
     branches:
-      - main
       - master
-      - 'claude/**'
   workflow_dispatch:
 
 permissions:
