@@ -1,14 +1,17 @@
 /* One-page home (index.md, _layouts/onepage.html) */
 
 :root {
-  --bg: #f5f7fb;
-  --card: #ffffff;
-  --ink: #111827;
-  --text: #374151;
-  --muted: #6b7280;
-  --line: #e5e7eb;
-  --accent: #2563eb;
-  --accent-soft: #eff4ff;
+  /* Japanese traditional colours (伝統色), kept muted */
+  --bg: #f4f1ea;           /* 生成り色 kinari, slightly deepened */
+  --card: #fdfcf8;         /* 胡粉色 gofun */
+  --ink: #2b2b2b;          /* 墨 sumi */
+  --text: #4a4744;         /* 鈍色 nibi, warm */
+  --muted: #7d7b73;        /* 利休鼠 rikyū-nezumi */
+  --line: #e4dfd3;         /* 白鼠 shironezumi, warm */
+  --accent: #165e83;       /* 藍色 ai-iro */
+  --accent-dark: #0f4a68;  /* 藍 deepened (hover) */
+  --accent-soft: #e8eff1;  /* 藍白 aijiro */
+  --mark: #9e3d3f;         /* 臙脂 enji: small accents only */
   --radius: 16px;
   --side: 300px;
 }
@@ -121,7 +124,7 @@ a:hover { text-decoration: underline; text-underline-offset: 3px; }
   transition: background .15s, color .15s;
 }
 
-.op-btn:hover { background: #1d4ed8; text-decoration: none; }
+.op-btn:hover { background: var(--accent-dark); text-decoration: none; }
 .op-btn--ghost { background: transparent; color: var(--accent); }
 .op-btn--ghost:hover { background: var(--accent-soft); }
 
@@ -199,7 +202,7 @@ a:hover { text-decoration: underline; text-underline-offset: 3px; }
   width: 6px;
   height: 1.1em;
   border-radius: 3px;
-  background: var(--accent);
+  background: var(--mark);
 }
 
 .op-body > :first-child { margin-top: 0; }
@@ -250,8 +253,8 @@ a:hover { text-decoration: underline; text-underline-offset: 3px; }
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  background: var(--accent);
-  opacity: .55;
+  background: var(--mark);
+  opacity: .6;
 }
 
 .op-section--research .op-body li:hover { background: var(--accent-soft); }
@@ -317,7 +320,7 @@ a:hover { text-decoration: underline; text-underline-offset: 3px; }
     padding: 10px 12px;
     border-width: 0 0 1px;
     border-radius: 0;
-    background: rgba(255, 255, 255, .92);
+    background: rgba(253, 252, 248, .92);
     backdrop-filter: blur(8px);
     overflow-x: auto;
     scrollbar-width: none;
