@@ -1,10 +1,10 @@
 main:
   - title: "Research"
-    url: /research/
+    url: /#research
   - title: "RA"
-    url: /ra/
+    url: /#ra
   - title: "Teaching"
-    url: /teaching/
+    url: /#teaching
   - title: '<i class="fab fa-dropbox"></i>'
     url: "https://www.dropbox.com/scl/fo/w76pzes5icj8c0p4y4d01/APpSFfJGyi0qpAcqd9xcp9c?rlkey=lq8jjdf2e1fwotknplofjw0zn&dl=0"
 

@@ -1,0 +1,109 @@
+---
+layout: compress
+---
+{%- comment -%}
+  One-page home: profile and outline on the left, all sections on the right.
+  Section bodies live in _includes/sections/*.md; the outline is built from
+  page.sections in index.md.
+{%- endcomment -%}
+{%- assign author = site.author -%}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  {% include seo.html %}
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="{{ '/assets/css/onepage.css' | relative_url }}">
+</head>
+<body>
+  <div class="op-shell">
+    <aside class="op-side">
+      <div class="op-profile">
+        <img class="op-avatar" src="{{ '/assets/images/IMG_0156_edited.jpg' | relative_url }}" alt="{{ author.name }}" fetchpriority="high">
+        <div class="op-id">
+          <h1 class="op-name">{{ author.name }}</h1>
+          <p class="op-bio">{{ author.bio }}</p>
+        </div>
+        <ul class="op-links">
+          <li><a href="mailto:{{ site.email }}">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v12H4z" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m4 7 8 6 8-6" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>
+            <span>{{ site.email }}</span></a></li>
+          <li><span class="op-loc">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="9" r="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>
+            <span>{{ author.location }}</span></span></li>
+          {%- for l in author.links -%}{%- if l.label == "Dropbox" -%}
+          <li><a href="{{ l.url }}" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 3 5 3.2L7 9.4 2 6.2zm10 0 5 3.2-5 3.2-5-3.2zM2 12.6l5-3.2 5 3.2-5 3.2zm15-3.2 5 3.2-5 3.2-5-3.2zM7 17l5-3.2 5 3.2-5 3.2z" fill="currentColor"/></svg>
+            <span>Slides (Dropbox)</span></a></li>
+          {%- endif -%}{%- endfor %}
+        </ul>
+        <div class="op-cv">
+          <a class="op-btn" href="{{ '/files/cv.pdf' | relative_url }}" target="_blank" rel="noopener">CV (English)</a>
+          <a class="op-btn op-btn--ghost" href="{{ '/files/cv_ja.pdf' | relative_url }}" target="_blank" rel="noopener" lang="ja">CV (日本語)</a>
+        </div>
+      </div>
+
+      <nav class="op-toc" aria-label="Outline">
+        <p class="op-toc__label">Outline</p>
+        <ul>
+          {%- for s in page.sections %}
+          <li>
+            <a href="#{{ s.id }}" data-target="{{ s.id }}">{{ s.title }}</a>
+            {%- if s.children %}
+            <ul>
+              {%- for c in s.children %}
+              <li><a href="#{{ c.id }}" data-target="{{ c.id }}">{{ c.title }}</a></li>
+              {%- endfor %}
+            </ul>
+            {%- endif %}
+          </li>
+          {%- endfor %}
+        </ul>
+      </nav>
+    </aside>
+
+    <main class="op-main">
+      {%- for s in page.sections %}
+      <section id="{{ s.id }}" class="op-section op-section--{{ s.id }}">
+        <h2 class="op-h2">{{ s.title }}</h2>
+        {%- if s.include %}
+          {%- capture md %}{% include {{ s.include }} %}{% endcapture %}
+          <div class="op-body">{{ md | markdownify }}</div>
+        {%- endif %}
+      </section>
+      {%- endfor %}
+      <footer class="op-foot">© {{ 'now' | date: '%Y' }} {{ author.name }}</footer>
+    </main>
+  </div>
+
+  <script>
+    /* Highlight the outline entry of the section being read. */
+    (function () {
+      var toc = document.querySelector('.op-toc');
+      var links = Array.prototype.slice.call(document.querySelectorAll('.op-toc a'));
+      var targets = links.map(function (a) { return document.getElementById(a.dataset.target); })
+                         .filter(Boolean);
+      function update() {
+        var y = window.scrollY + 160, current = targets[0];
+        targets.forEach(function (t) { if (t.getBoundingClientRect().top + window.scrollY <= y) current = t; });
+        if (window.innerHeight + window.scrollY >= document.body.scrollHeight - 2) current = targets[targets.length - 1];
+        var parent = current && current.closest('section');
+        links.forEach(function (a) {
+          var on = current && (a.dataset.target === current.id || (parent && a.dataset.target === parent.id));
+          a.classList.toggle('is-active', !!on);
+          if (on && window.innerWidth < 960 && a.parentNode.parentNode.parentNode === toc) {
+            /* keep the active item visible in the mobile bar (horizontal only) */
+            toc.scrollLeft = a.offsetLeft - (toc.clientWidth - a.offsetWidth) / 2;
+          }
+        });
+      }
+      window.addEventListener('scroll', update, { passive: true });
+      window.addEventListener('resize', update);
+      update();
+    })();
+  </script>
+</body>
+</html>
