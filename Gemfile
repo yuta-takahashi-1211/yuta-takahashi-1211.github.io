@@ -10,4 +10,7 @@ group :jekyll_plugins do
 end
 
 gem 'github-pages'
-gem 'connection_pool', '2.5.0'
+# Pinned for the local Docker setup only. The GitHub Pages build image
+# (actions/jekyll-build-pages) ships its own connection_pool, and this pin
+# made it skip the Gemfile with a warning.
+gem 'connection_pool', '2.5.0' unless ENV['GITHUB_PAGES']
