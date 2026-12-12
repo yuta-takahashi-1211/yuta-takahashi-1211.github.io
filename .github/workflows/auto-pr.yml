@@ -24,6 +24,18 @@ jobs:
             const branch = context.ref.replace('refs/heads/', '');
             const defaultBranch = context.payload.repository.default_branch;
 
+            // Nothing to do if the branch is already contained in the default branch
+            const { data: cmp } = await github.rest.repos.compareCommits({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              base: defaultBranch,
+              head: branch,
+            });
+            if (cmp.ahead_by === 0) {
+              console.log(`${branch} has no commits ahead of ${defaultBranch}; skipping.`);
+              return;
+            }
+
             // Check if PR already exists for this branch
             const { data: existingPRs } = await github.rest.pulls.list({
               owner: context.repo.owner,
