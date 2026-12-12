@@ -1,16 +1,13 @@
 source 'https://rubygems.org'
 
+# Mirrors the GitHub Pages build image (actions/jekyll-build-pages v1.0.13:
+# Ruby 3.3, github-pages 232), so local builds match the deployed site.
+# github-pages brings jekyll, jekyll-feed, jekyll-sitemap, jekyll-redirect-from,
+# jemoji, jekyll-remote-theme and jekyll-paginate.
 group :jekyll_plugins do
-  gem 'jekyll'
-  gem 'jekyll-feed'
-  gem 'jekyll-sitemap'
-  gem 'jekyll-redirect-from'
-  gem 'jemoji'
-  gem 'webrick', '~> 1.8'
+  gem 'github-pages', '= 232'
+  gem 'jekyll-include-cache', '= 0.2.1'
 end
 
-gem 'github-pages'
-# Pinned for the local Docker setup only. The GitHub Pages build image
-# (actions/jekyll-build-pages) ships its own connection_pool, and this pin
-# made it skip the Gemfile with a warning.
-gem 'connection_pool', '2.5.0' unless ENV['GITHUB_PAGES']
+# Needed by `jekyll serve` on Ruby 3; also present in the Pages image.
+gem 'webrick', '~> 1.8'

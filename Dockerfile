@@ -1,5 +1,5 @@
-# Base image: Ruby with necessary dependencies for Jekyll
-FROM ruby:3.2
+# Base image: same Ruby as the GitHub Pages build (actions/jekyll-build-pages)
+FROM ruby:3.3
 
 # Install dependencies
 RUN apt-get update && apt-get install -y \
@@ -27,8 +27,6 @@ COPY Gemfile ./
 
 
 # Install bundler and dependencies
-RUN gem install connection_pool:2.5.0
-RUN gem install bundler:2.3.26
 RUN bundle install
 
 # Command to serve the Jekyll site
