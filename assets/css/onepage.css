@@ -266,8 +266,6 @@ a:hover { text-decoration: underline; text-underline-offset: 3px; }
 
 .op-section--teaching .op-body em { color: var(--muted); }
 
-.op-cv--inline { max-width: 340px; margin-top: 4px; }
-
 .op-foot {
   padding: 8px 4px;
   color: var(--muted);

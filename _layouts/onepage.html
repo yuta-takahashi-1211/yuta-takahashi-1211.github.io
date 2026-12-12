@@ -73,15 +73,6 @@ layout: compress
           {%- capture md %}{% include {{ s.include }} %}{% endcapture %}
           <div class="op-body">{{ md | markdownify }}</div>
         {%- endif %}
-        {%- if s.id == "cv" %}
-        <div class="op-body">
-          <p>Full curriculum vitae (PDF).</p>
-          <div class="op-cv op-cv--inline">
-            <a class="op-btn" href="{{ '/files/cv.pdf' | relative_url }}" target="_blank" rel="noopener">CV (English)</a>
-            <a class="op-btn op-btn--ghost" href="{{ '/files/cv_ja.pdf' | relative_url }}" target="_blank" rel="noopener" lang="ja">CV (日本語)</a>
-          </div>
-        </div>
-        {%- endif %}
       </section>
       {%- endfor %}
       <footer class="op-foot">© {{ 'now' | date: '%Y' }} {{ author.name }}</footer>

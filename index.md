@@ -24,6 +24,4 @@ sections:
   - id: ra
     title: RA Opportunities
     include: sections/ra.md
-  - id: cv
-    title: CV
 ---
